@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* -----------------------------------------------------------------------------
+   Tailwind v4 theme — defined in CSS via @theme (replaces tailwind.config.ts).
+   Palette: NexProCode design language — vibrant blue brand, soft blue-gray
+   canvas, rounded surfaces (per Figma "LMS" reference file).
+   The default `indigo` scale is remapped to the brand blue so existing
+   `*-indigo-*` utilities across the app pick up the new brand color.
+   ----------------------------------------------------------------------------- */
+@theme {
+  /* Brand (vibrant blue family) */
+  --color-brand-50:  #eef5ff;
+  --color-brand-100: #d9e8ff;
+  --color-brand-200: #bcd7ff;
+  --color-brand-300: #8ebcff;
+  --color-brand-400: #5998fb;
+  --color-brand-500: #3378f7;
+  --color-brand-600: #1d63ed; /* primary */
+  --color-brand-700: #154ecb;
+  --color-brand-800: #1741a0;
+  --color-brand-900: #193a7d;
+
+  /* Remap indigo -> brand blue (app-wide rebrand without touching pages) */
+  --color-indigo-50:  #eef5ff;
+  --color-indigo-100: #d9e8ff;
+  --color-indigo-200: #bcd7ff;
+  --color-indigo-300: #8ebcff;
+  --color-indigo-400: #5998fb;
+  --color-indigo-500: #3378f7;
+  --color-indigo-600: #1d63ed;
+  --color-indigo-700: #154ecb;
+  --color-indigo-800: #1741a0;
+  --color-indigo-900: #193a7d;
+  --color-indigo-950: #112a5c;
+
+  /* Surface (slate-900 family) */
+  --color-surface-50:  #f8fafc;
+  --color-surface-100: #f1f5f9;
+  --color-surface-200: #e2e8f0;
+  --color-surface-300: #cbd5e1;
+  --color-surface-400: #94a3b8;
+  --color-surface-500: #64748b;
+  --color-surface-600: #475569;
+  --color-surface-700: #334155;
+  --color-surface-800: #1e293b;
+  --color-surface-900: #0f172a; /* primary dark */
+  --color-surface-950: #020617;
+
+  /* Semantic */
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --color-danger:  #dc2626;
+
+  /* Typography (Poppins — rounded geometric face used in the reference design) */
+  --font-sans: var(--font-poppins), var(--font-inter), ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Radii */
+  --radius-card: 1rem;
+}
+
+:root {
+  /* Soft blue-gray canvas from the reference design */
+  --background: #f4f7fe;
+  --foreground: #0f172a;
+  --card-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
+  --card-shadow-hover: 0 8px 30px rgba(29, 99, 237, 0.08);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  .lms-canvas {
+    background-color: var(--background);
+  }
+
+  .lms-card {
+    border-radius: var(--radius-card);
+    border: 1px solid rgb(241 245 249 / 0.9);
+    background-color: #fff;
+    box-shadow: var(--card-shadow);
+  }
+
+  .lms-page-heading {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 600;
+    color: var(--color-surface-900);
+  }
+
+  .lms-page-subtitle {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--color-surface-500);
+  }
+
+  .lms-breadcrumb {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--color-surface-500);
+  }
+
+  .lms-breadcrumb a:hover {
+    color: var(--color-brand-600);
+  }
+}
+

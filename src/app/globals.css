@@ -1,37 +1,39 @@
 @import "tailwindcss";
 
 /* -----------------------------------------------------------------------------
-   Tailwind v4 theme — defined in CSS via @theme (replaces tailwind.config.ts).
-   Palette: NexProCode design language — vibrant blue brand, soft blue-gray
-   canvas, rounded surfaces (per Figma "LMS" reference file).
-   The default `indigo` scale is remapped to the brand blue so existing
-   `*-indigo-*` utilities across the app pick up the new brand color.
-   ----------------------------------------------------------------------------- */
+  Tailwind v4 theme — defined in CSS via @theme (replaces tailwind.config.ts).
+  Palette aligned to NexFinr CRM login UI:
+  - dark navy surface
+  - warm gold accent
+  - light slate canvas
+  We remap `indigo` -> gold so existing `*-indigo-*` utilities adopt the new
+  palette without touching every component.
+  ----------------------------------------------------------------------------- */
 @theme {
-  /* Brand (vibrant blue family) */
-  --color-brand-50:  #eef5ff;
-  --color-brand-100: #d9e8ff;
-  --color-brand-200: #bcd7ff;
-  --color-brand-300: #8ebcff;
-  --color-brand-400: #5998fb;
-  --color-brand-500: #3378f7;
-  --color-brand-600: #1d63ed; /* primary */
-  --color-brand-700: #154ecb;
-  --color-brand-800: #1741a0;
-  --color-brand-900: #193a7d;
+  /* Brand (gold family from CRM sign-in button) */
+  --color-brand-50:  #fdf8eb;
+  --color-brand-100: #faefcf;
+  --color-brand-200: #f3dc9d;
+  --color-brand-300: #ebc76c;
+  --color-brand-400: #ddb04b;
+  --color-brand-500: #c9a227; /* primary accent */
+  --color-brand-600: #af8a1f;
+  --color-brand-700: #916f1c;
+  --color-brand-800: #76591b;
+  --color-brand-900: #624a1a;
 
-  /* Remap indigo -> brand blue (app-wide rebrand without touching pages) */
-  --color-indigo-50:  #eef5ff;
-  --color-indigo-100: #d9e8ff;
-  --color-indigo-200: #bcd7ff;
-  --color-indigo-300: #8ebcff;
-  --color-indigo-400: #5998fb;
-  --color-indigo-500: #3378f7;
-  --color-indigo-600: #1d63ed;
-  --color-indigo-700: #154ecb;
-  --color-indigo-800: #1741a0;
-  --color-indigo-900: #193a7d;
-  --color-indigo-950: #112a5c;
+  /* Remap indigo -> gold (app-wide palette shift) */
+  --color-indigo-50:  #fdf8eb;
+  --color-indigo-100: #faefcf;
+  --color-indigo-200: #f3dc9d;
+  --color-indigo-300: #ebc76c;
+  --color-indigo-400: #ddb04b;
+  --color-indigo-500: #c9a227;
+  --color-indigo-600: #af8a1f;
+  --color-indigo-700: #916f1c;
+  --color-indigo-800: #76591b;
+  --color-indigo-900: #624a1a;
+  --color-indigo-950: #483613;
 
   /* Surface (slate-900 family) */
   --color-surface-50:  #f8fafc;
@@ -60,11 +62,11 @@
 }
 
 :root {
-  /* Soft blue-gray canvas from the reference design */
-  --background: #f4f7fe;
+  /* Canvas/background from CRM login page */
+  --background: #f8fafc;
   --foreground: #0f172a;
   --card-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
-  --card-shadow-hover: 0 8px 30px rgba(29, 99, 237, 0.08);
+  --card-shadow-hover: 0 8px 30px rgba(145, 111, 28, 0.16);
 }
 
 html,

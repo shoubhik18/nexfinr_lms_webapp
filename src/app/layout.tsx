@@ -41,7 +41,7 @@ export default function RootLayout({
         which is harmless but otherwise floods the dev overlay.
       */}
       <body
-        className="min-h-full bg-[#f4f7fe] text-gray-900"
+        className="min-h-full bg-[var(--background)] text-gray-900"
         suppressHydrationWarning
       >
         <Providers>{children}</Providers>

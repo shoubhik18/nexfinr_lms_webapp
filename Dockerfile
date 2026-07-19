@@ -2,7 +2,7 @@
 
 # -----------------------------------------------------------------------------
 # NexFinr LMS Webapp — production image (Next.js standalone)
-# Serves the app on port 4000. API URL is baked in at build time (NEXT_PUBLIC_*).
+# Serves the app on port 9000. API URL is baked in at build time (NEXT_PUBLIC_*).
 # -----------------------------------------------------------------------------
 
 FROM node:20-alpine AS base
@@ -25,7 +25,8 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # NEXT_PUBLIC_* vars are embedded into the client bundle at build time.
-ARG NEXT_PUBLIC_API_URL=http://localhost:6000/api/v1
+# Default assumes API on the same host at port 7000.
+ARG NEXT_PUBLIC_API_URL=http://localhost:7000/api/v1
 ARG NEXT_PUBLIC_CODE_COMPILER_API_URL=
 ARG NEXT_PUBLIC_CODE_COMPILER_WS_URL=
 
@@ -45,7 +46,7 @@ WORKDIR /app
 
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
-    PORT=4000 \
+    PORT=9000 \
     HOSTNAME=0.0.0.0
 
 RUN addgroup --system --gid 1001 nodejs \
@@ -59,9 +60,9 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
 USER nextjs
 
-EXPOSE 4000
+EXPOSE 9000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD node -e "require('http').get('http://127.0.0.1:'+(process.env.PORT||4000)+'/login',(r)=>{r.resume();process.exit(r.statusCode<500?0:1)}).on('error',()=>process.exit(1))"
+  CMD node -e "require('http').get('http://127.0.0.1:'+(process.env.PORT||9000)+'/login',(r)=>{r.resume();process.exit(r.statusCode<500?0:1)}).on('error',()=>process.exit(1))"
 
 CMD ["node", "server.js"]

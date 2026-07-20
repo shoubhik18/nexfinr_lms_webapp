@@ -5,7 +5,7 @@ import { clearCredentials } from '@/store/slices/authSlice';
 import { clearRefreshToken, getRefreshToken } from '@/lib/tokenStorage';
 
 const baseURL =
-  process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000/api/v1';
+  process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080/api/v1';
 
 /** Clears Redux auth, local refresh token, and revokes refresh on the API. */
 export async function clearSession(): Promise<void> {

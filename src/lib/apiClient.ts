@@ -29,7 +29,7 @@ function abortPending<T>(): Promise<T> {
 }
 
 const baseURL =
-  process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000/api/v1';
+  process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080/api/v1';
 
 export const apiClient: AxiosInstance = axios.create({
   baseURL,
